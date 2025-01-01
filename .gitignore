@@ -1,0 +1,33 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (for optional tooling: link checkers, markdown lint)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Python (for optional scripts / capacity calculators)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Build output
+dist/
+build/
+_site/
+.cache/
+
+# Local scratch — personal notes that shouldn't be committed
+scratch/
+notes-private/
