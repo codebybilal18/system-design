@@ -51,38 +51,38 @@ On your laptop this returns in 3 milliseconds. Ship it. Now watch it die, one st
 
 **Day 30 — 10,000 users.** Some queries take 800 ms. Why? The `tasks` table has 2 million rows and
 there is no index on `user_id`, so the database scans every row on every request.
-→ You need [Indexing](../02-building-blocks/indexing.md).
+→ You need [Indexing](../02-building-blocks/07-indexing.md).
 
 **Day 90 — 200,000 users.** The single server is at 100% CPU. Every request queues behind others.
-→ You need [Horizontal Scaling](../01-foundations/scalability.md) and a
-[Load Balancer](../02-building-blocks/load-balancers.md).
+→ You need [Horizontal Scaling](../01-foundations/11-scalability.md) and a
+[Load Balancer](../02-building-blocks/01-load-balancers.md).
 
 **Day 120.** Now there are 5 servers, but user sessions were stored in each server's memory, so
 users get logged out randomly depending on which server they hit.
-→ You need [Stateless Services](../01-foundations/scalability.md#stateless-vs-stateful) and a
+→ You need [Stateless Services](../01-foundations/11-scalability.md#stateless-vs-stateful) and a
 shared session store.
 
 **Day 180 — 2 million users.** The database is now the bottleneck; 5 app servers all hammer one
 PostgreSQL instance. Reads are 95% of traffic.
-→ You need [Read Replicas](../02-building-blocks/replication.md) and a
-[Cache](../02-building-blocks/caching.md).
+→ You need [Read Replicas](../02-building-blocks/08-replication.md) and a
+[Cache](../02-building-blocks/05-caching.md).
 
 **Day 240.** A celebrity user with 400,000 shared tasks makes one cache key so hot that the Redis
 node serving it saturates its network card.
-→ You need to understand [Hot Keys](../10-performance/hot-keys.md).
+→ You need to understand [Hot Keys](../10-performance/04-hot-keys.md).
 
 **Day 365 — 40 million users.** One database can no longer hold the data.
-→ You need [Sharding](../02-building-blocks/sharding.md), which forces you to give up cross-user
+→ You need [Sharding](../02-building-blocks/09-sharding.md), which forces you to give up cross-user
 joins and transactions, which changes your product.
 
 **Day 400.** You expand to Dubai and Singapore. A user in Dubai waits 300 ms for every request
 because the database is in Virginia.
-→ You need [Multi-Region](../09-deployment-and-infra/multi-region-and-dr.md) — and now you must
-choose between consistency and latency, which is [CAP/PACELC](../01-foundations/cap-and-pacelc.md).
+→ You need [Multi-Region](../09-deployment-and-infra/08-multi-region-and-dr.md) — and now you must
+choose between consistency and latency, which is [CAP/PACELC](../01-foundations/14-cap-and-pacelc.md).
 
 **Day 450.** A network partition between regions means two users edit the same task in two regions
 simultaneously. Which write wins?
-→ You need [Conflict Resolution](../04-distributed-systems/conflict-resolution.md).
+→ You need [Conflict Resolution](../04-distributed-systems/08-conflict-resolution.md).
 
 Notice what happened. **Nothing about the feature changed.** "Show me my tasks" is the same product
 requirement on day 1 and day 450. Everything that changed was scale, geography, money, and
@@ -103,7 +103,7 @@ Whatever the system, you are always answering the same four questions:
 
 Most candidates rush this. Most interviews are lost here — because if you design the wrong system
 beautifully, you still designed the wrong system.
-→ [Requirements Gathering](../11-interview-framework/requirements-gathering.md)
+→ [Requirements Gathering](../11-interview-framework/02-requirements-gathering.md)
 
 ### 2. How well does it need to do it? (Non-functional requirements)
 
@@ -139,17 +139,17 @@ You are opening a restaurant. Not writing code — running a kitchen.
 | Restaurant | System |
 | --- | --- |
 | Customers | Users / clients |
-| Host at the door seating people at tables | [Load balancer](../02-building-blocks/load-balancers.md) |
-| Waiters taking orders | [API servers](../01-foundations/client-server-model.md) |
+| Host at the door seating people at tables | [Load balancer](../02-building-blocks/01-load-balancers.md) |
+| Waiters taking orders | [API servers](../01-foundations/07-client-server-model.md) |
 | Kitchen cooking food | Backend services / workers |
-| The order rail where tickets hang | [Message queue](../02-building-blocks/message-queues.md) |
-| Pantry and walk-in freezer | [Database](../02-building-blocks/databases-overview.md) |
-| Pre-made sauces on the line | [Cache](../02-building-blocks/caching.md) |
-| A second identical kitchen in another city | [Multi-region](../09-deployment-and-infra/multi-region-and-dr.md) |
-| Menu | [API contract](../06-api-design/principles.md) |
-| Chef shouting "86 the salmon!" | [Circuit breaker](../04-distributed-systems/resilience-patterns.md) |
-| A tour bus arrives unannounced | Traffic spike / [thundering herd](../10-performance/thundering-herd.md) |
-| Health inspector | [Monitoring](../08-observability/monitoring-and-alerting.md) |
+| The order rail where tickets hang | [Message queue](../02-building-blocks/10-message-queues.md) |
+| Pantry and walk-in freezer | [Database](../02-building-blocks/06-databases-overview.md) |
+| Pre-made sauces on the line | [Cache](../02-building-blocks/05-caching.md) |
+| A second identical kitchen in another city | [Multi-region](../09-deployment-and-infra/08-multi-region-and-dr.md) |
+| Menu | [API contract](../06-api-design/01-principles.md) |
+| Chef shouting "86 the salmon!" | [Circuit breaker](../04-distributed-systems/13-resilience-patterns.md) |
+| A tour bus arrives unannounced | Traffic spike / [thundering herd](../10-performance/05-thundering-herd.md) |
+| Health inspector | [Monitoring](../08-observability/02-monitoring-and-alerting.md) |
 
 Now the design questions become obvious, and they're the same ones:
 
@@ -251,7 +251,7 @@ notice is the measure of your progress.
 Database CPU (unindexed queries or too many connections), application server CPU/memory (single
 instance saturated), and network/bandwidth limits. Also: connection pool exhaustion, a single-threaded
 component, disk IOPS, or an external API rate-limiting you. The point is that "it's slow" is never
-an answer — you must localize it. See [Finding Bottlenecks](../10-performance/finding-bottlenecks.md).
+an answer — you must localize it. See [Finding Bottlenecks](../10-performance/01-finding-bottlenecks.md).
 </details>
 
 <details>
@@ -261,7 +261,7 @@ Because it's a solution before a problem. Microservices solve *organizational* s
 shipping independently) at the cost of operational complexity, network failures between every call,
 and distributed transactions. If the interviewer hasn't told you there are 200 engineers, you've
 imported a large cost for no stated benefit. See
-[Monolith vs Microservices](../05-architecture-patterns/monolith-vs-microservices.md).
+[Monolith vs Microservices](../05-architecture-patterns/01-monolith-vs-microservices.md).
 </details>
 
 <details>
@@ -270,7 +270,7 @@ imported a large cost for no stated benefit. See
 Fine: a YouTube view counter, a Twitter like count, a "trending" list. Disaster: your bank account
 balance right before you authorize a transfer, seat availability in a ticket sale, or an inventory
 count during a flash sale (you'll oversell). This is why
-[consistency models](../01-foundations/consistency-models.md) are a per-feature decision, not a
+[consistency models](../01-foundations/13-consistency-models.md) are a per-feature decision, not a
 per-system one.
 </details>
 
@@ -288,13 +288,13 @@ non-functional requirements are what actually drive the architecture.
 Because at scale, rare events are constant. If a disk fails once per 3 years and you have 10,000
 disks, you lose roughly 9 disks a day. Anything that *can* happen *is* happening right now,
 somewhere in your fleet. Designs that assume success are designs that assume a fleet of one.
-See [Failure Modes](../04-distributed-systems/failure-modes.md).
+See [Failure Modes](../04-distributed-systems/02-failure-modes.md).
 </details>
 
 ---
 
 ## Further reading
 
-- [How to Use This Guide](./how-to-use-this-guide.md) — read this next.
-- [Prerequisites & Self-Assessment](./prerequisites.md) — check whether you're ready.
-- [The Interview Formats You'll Face](./interview-formats.md)
+- [How to Use This Guide](./02-how-to-use-this-guide.md) — read this next.
+- [Prerequisites & Self-Assessment](./03-prerequisites.md) — check whether you're ready.
+- [The Interview Formats You'll Face](./04-interview-formats.md)

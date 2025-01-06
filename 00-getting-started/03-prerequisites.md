@@ -50,7 +50,7 @@ TLD → authoritative) → gets an IP → TCP handshake (SYN/SYN-ACK/ACK) → TL
 server responds → browser parses HTML, fetches CSS/JS/images → renders.
 
 If you got "it looks up the IP and asks the server for the page" — that's a pass for now. This whole
-chain is covered in [Networking 101](../01-foundations/networking-basics.md).
+chain is covered in [Networking 101](../01-foundations/02-networking-basics.md).
 </details>
 
 <details>
@@ -59,7 +59,7 @@ chain is covered in [Networking 101](../01-foundations/networking-basics.md).
 GET retrieves data, has no body, is *safe* (no side effects) and *idempotent* (repeating it changes
 nothing), and can be cached and bookmarked. POST submits data, has a body, is neither safe nor
 idempotent by default (submit twice = two orders). The idempotency distinction becomes very
-important later — see [Idempotency](../04-distributed-systems/idempotency.md).
+important later — see [Idempotency](../04-distributed-systems/11-idempotency.md).
 </details>
 
 <details>
@@ -96,7 +96,7 @@ prerequisites list below first.
 Because reading from RAM is ~100,000× faster than a random disk read, and most workloads read the
 same small set of data repeatedly. A cache absorbs read load so the database survives, and it cuts
 p99 latency. Cost: staleness, invalidation complexity, and a new failure mode (cache down → database
-gets 100% of traffic at once). → [Caching](../02-building-blocks/caching.md)
+gets 100% of traffic at once). → [Caching](../02-building-blocks/05-caching.md)
 </details>
 
 <details>
@@ -105,7 +105,7 @@ gets 100% of traffic at once). → [Caching](../02-building-blocks/caching.md)
 Vertical = bigger machine (more CPU/RAM). Simple, no code changes, but has a hard ceiling and a
 single point of failure, and cost grows super-linearly. Horizontal = more machines. Effectively
 unlimited and fault-tolerant, but forces statelessness, introduces coordination and network
-failures, and makes your data problem harder. → [Scalability](../01-foundations/scalability.md)
+failures, and makes your data problem harder. → [Scalability](../01-foundations/11-scalability.md)
 </details>
 
 <details>
@@ -113,7 +113,7 @@ failures, and makes your data problem harder. → [Scalability](../01-foundation
 
 If writes stop, all replicas eventually converge to the same value — but for some window, different
 readers see different values. You've seen it in: YouTube view counts, Instagram like counts, DNS
-propagation, and S3 (historically). → [Consistency Models](../01-foundations/consistency-models.md)
+propagation, and S3 (historically). → [Consistency Models](../01-foundations/13-consistency-models.md)
 </details>
 
 <details>
@@ -121,7 +121,7 @@ propagation, and S3 (historically). → [Consistency Models](../01-foundations/c
 
 1,000,000 / 86,400 ≈ **11.6 requests/second** average. Peak is typically 2–3× that, so ~25–35 RPS.
 That's *small* — one modest server handles it. Most candidates wildly overestimate how much traffic
-a big-sounding number represents. → [Back-of-the-Envelope](../01-foundations/back-of-envelope-estimation.md)
+a big-sounding number represents. → [Back-of-the-Envelope](../01-foundations/09-back-of-envelope-estimation.md)
 </details>
 
 <details>
@@ -131,7 +131,7 @@ Your threads/connections pile up waiting, your pool exhausts, and *your whole AP
 including endpoints that don't use that service at all. This is cascading failure. You should have
 had: an aggressive timeout, a circuit breaker to fail fast after N failures, a bulkhead so that
 dependency can only consume a fraction of your resources, and a graceful degradation path.
-→ [Resilience Patterns](../04-distributed-systems/resilience-patterns.md)
+→ [Resilience Patterns](../04-distributed-systems/13-resilience-patterns.md)
 </details>
 
 **Scoring:**
@@ -194,7 +194,7 @@ interviews you need more, but that's a different repo.)
 
 Design interviews are one round in a loop that also includes coding (DSA), and often behavioral.
 This repo covers **design** and touches on **behavioral**
-([here](../14-company-guides/behavioral-round.md)).
+([here](../14-company-guides/06-behavioral-round.md)).
 
 Do not let design prep replace coding prep. For most junior and mid-level roles, **coding rounds
 eliminate more candidates than design rounds do.** Budget accordingly — roughly 60/40 coding-to-design
@@ -204,6 +204,6 @@ for junior roles, 50/50 for mid, and 40/60 for senior.
 
 ## Next
 
-→ [The Interview Formats You'll Face](./interview-formats.md)
-→ [Glossary](./glossary.md) — bookmark it, you'll come back constantly
+→ [The Interview Formats You'll Face](./04-interview-formats.md)
+→ [Glossary](./05-glossary.md) — bookmark it, you'll come back constantly
 → [ROADMAP.md](../ROADMAP.md) — pick your track and start Week 1

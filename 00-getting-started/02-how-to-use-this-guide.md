@@ -2,14 +2,14 @@
 
 > Reading this repo cover to cover will teach you almost nothing. Here is what actually works.
 
-**Prerequisites:** [What Is System Design?](./what-is-system-design.md)
+**Prerequisites:** [What Is System Design?](./01-what-is-system-design.md)
 **Time to read:** ~10 minutes
 
 ---
 
 ## The uncomfortable truth about reading
 
-You can read the [caching chapter](../02-building-blocks/caching.md) three times, feel like you
+You can read the [caching chapter](../02-building-blocks/05-caching.md) three times, feel like you
 understand caching, and then freeze in an interview when someone asks *"what happens to your cache
 when the database write succeeds but the cache invalidation fails?"*
 
@@ -79,7 +79,7 @@ Your version will be worse than the writeup. That's fine and expected. The gap b
 and the writeup is information you cannot get any other way — you can't discover you'd have
 forgotten to discuss the write path unless you first tried and forgot to discuss the write path.
 
-Then grade yourself with the [Self-Grading Checklist](../13-practice/self-grading-checklist.md).
+Then grade yourself with the [Self-Grading Checklist](../13-practice/05-self-grading-checklist.md).
 
 ### 5. REVIEW — spaced repetition, cheaply
 
@@ -99,14 +99,14 @@ This is your entire revision system.
 
 ## Choosing where to start
 
-Be honest with the [self-assessment](./prerequisites.md), then:
+Be honest with the [self-assessment](./03-prerequisites.md), then:
 
 | Your situation | Start |
 | --- | --- |
-| Never deployed anything; unsure what a database index is | [Part 1, chapter 1](../01-foundations/computer-fundamentals.md), Deep track |
+| Never deployed anything; unsure what a database index is | [Part 1, chapter 1](../01-foundations/01-computer-fundamentals.md), Deep track |
 | Built web apps, never thought about scale | [Part 1](../01-foundations/), Standard track |
 | 2+ years professional, know the components, can't structure an answer | [Part 11](../11-interview-framework/), then Sprint track |
-| Interview in under two weeks | [The Framework](../11-interview-framework/the-framework.md), then Tier-1 and Tier-2 [case studies](../12-case-studies/) |
+| Interview in under two weeks | [The Framework](../11-interview-framework/01-the-framework.md), then Tier-1 and Tier-2 [case studies](../12-case-studies/) |
 
 **Do not start with case studies if you're a beginner.** Reading "Design Twitter" before you
 understand caching and sharding produces the illusion of learning — you'll be able to recite the
@@ -197,11 +197,11 @@ Note that "recite the standard answer to Design Twitter" is not on that list.
 ## 🎙️ Soundbite
 
 *"I don't know the exact answer, but here's how I'd reason about it…"* — say this instead of
-freezing. See [Handling Uncertainty](../11-interview-framework/handling-uncertainty.md).
+freezing. See [Handling Uncertainty](../11-interview-framework/09-handling-uncertainty.md).
 
 ---
 
 ## Next
 
-→ [Prerequisites & Self-Assessment](./prerequisites.md)
+→ [Prerequisites & Self-Assessment](./03-prerequisites.md)
 → Then pick a track in [ROADMAP.md](../ROADMAP.md)

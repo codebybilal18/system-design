@@ -2,7 +2,7 @@
 
 > What actually happens in the room, minute by minute, and how the format changes by company and level.
 
-**Prerequisites:** [What Is System Design?](./what-is-system-design.md)
+**Prerequisites:** [What Is System Design?](./01-what-is-system-design.md)
 **Time to read:** ~12 minutes
 
 ---
@@ -35,7 +35,7 @@ Talabat, Motive). It's what 90% of this repo prepares you for.
 
 🚨 The most common failure is spending 25 minutes on requirements and estimation and never getting
 to a design. Watch the clock. Detailed treatment:
-[The Framework](../11-interview-framework/the-framework.md).
+[The Framework](../11-interview-framework/01-the-framework.md).
 
 ### 2. The "scale this" / deep-dive round
 
@@ -47,9 +47,9 @@ everywhere. Less about breadth of components, more about whether you actually un
 properly.
 
 Prepare with: [Part 10 — Performance](../10-performance/), and the single-component case studies
-([rate limiter](../12-case-studies/rate-limiter.md),
-[distributed cache](../12-case-studies/distributed-cache.md),
-[job scheduler](../12-case-studies/job-scheduler.md)).
+([rate limiter](../12-case-studies/03-rate-limiter.md),
+[distributed cache](../12-case-studies/17-distributed-cache.md),
+[job scheduler](../12-case-studies/18-job-scheduler.md)).
 
 ### 3. Low-level / object-oriented design (LLD)
 
@@ -62,7 +62,7 @@ Amazon (as part of the loop), and at Uber/Flipkart-style companies.
 Tests: encapsulation, SOLID, composition over inheritance, and whether you can extend your design
 when they add a requirement at minute 35.
 
-→ [Low-Level Design](../11-interview-framework/low-level-design.md)
+→ [Low-Level Design](../11-interview-framework/10-low-level-design.md)
 
 ### 4. Practical / take-home / architecture review
 
@@ -86,7 +86,7 @@ trade-offs honestly, including what was wrong with it. "I'd add a cache" is weak
 idempotency on the payment callback, and we double-charged four customers before we caught it" is
 strong.
 
-→ [Behavioral Round](../14-company-guides/behavioral-round.md)
+→ [Behavioral Round](../14-company-guides/06-behavioral-round.md)
 
 ---
 
@@ -110,7 +110,7 @@ Kafka."* A senior says *"we'll use Kafka, which costs us operational complexity 
 semantics we'll have to dedupe against — the alternative was SQS, but we need replay for the
 analytics consumer, so the complexity is worth it here."*
 
-Full rubrics: [What Interviewers Score You On](../11-interview-framework/rubrics.md).
+Full rubrics: [What Interviewers Score You On](../11-interview-framework/07-rubrics.md).
 
 ---
 
@@ -124,7 +124,7 @@ Full rubrics: [What Interviewers Score You On](../11-interview-framework/rubrics
 | **Big Tech** | Google, Meta, Amazon, Microsoft, Netflix | Fundamentals + depth. Expect pushback on every claim. Estimation must be sound. Consensus, consistency, and failure handling come up. |
 | **Infra / dev-tools** | Stripe, Datadog, Cloudflare, Confluent | Very deep on one thing. Expect narrow, brutal, specific. |
 
-→ [Company Guides](../14-company-guides/company-tiers.md) for company-by-company specifics.
+→ [Company Guides](../14-company-guides/01-company-tiers.md) for company-by-company specifics.
 
 ---
 
@@ -172,5 +172,5 @@ Recruiters answer this readily. Candidates rarely ask. It's free information.
 
 ## Next
 
-→ [Glossary](./glossary.md)
+→ [Glossary](./05-glossary.md)
 → [ROADMAP.md](../ROADMAP.md)

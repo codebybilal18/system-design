@@ -22,6 +22,29 @@ contribution is judged against that.
 - Framework/library tutorials. This repo is about *design*, not about how to configure Spring Boot.
 - "Just use Kubernetes" advice with no trade-off discussion.
 
+## File naming
+
+Every chapter file is prefixed with a two-digit number giving its **reading order within its
+folder**:
+
+```
+01-foundations/
+├── README.md                    ← folder index, never numbered
+├── 01-computer-fundamentals.md
+├── 02-networking-basics.md
+├── 03-tcp-udp-ip.md
+└── …
+```
+
+Rules:
+
+- Numbers reflect the order a beginner should read them, not alphabetical order.
+- Folders are numbered too (`00-getting-started`, `01-foundations`, …).
+- `README.md` inside a folder is the index for that part and is never numbered.
+- Slugs are lowercase kebab-case, no dates, no author names.
+- **Inserting a chapter in the middle?** Renumber the ones after it and fix inbound links. Yes, it's
+  a bigger diff — the alternative is `07b-thing.md`, which rots fast.
+
 ## Writing style rules
 
 These are non-negotiable, because consistency is what makes a 200-file repo readable.
@@ -32,7 +55,7 @@ These are non-negotiable, because consistency is what makes a 200-file repo read
 2. **Second person, present tense.** "You store the session in Redis," not "one would store…".
 3. **Numbers, always.** "Fast" is meaningless. "p99 of 40 ms" is a claim you can defend.
 4. **No unexplained jargon.** The first time a term appears in a chapter, define it inline and link
-   to the [Glossary](./00-getting-started/glossary.md).
+   to the [Glossary](./00-getting-started/05-glossary.md).
 5. **Trade-offs are mandatory.** Every technique section must state what it costs. A chapter that
    only lists benefits is marketing, not engineering.
 6. **Short paragraphs.** 1–4 sentences. Dense walls of text are where beginners quit.

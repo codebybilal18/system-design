@@ -4,7 +4,7 @@
 > what you're being tested on.
 
 **Time for this part:** about 1–2 days. Don't rush it — the study method in
-[How to Use This Guide](./how-to-use-this-guide.md) determines whether the next twelve weeks work.
+[How to Use This Guide](./02-how-to-use-this-guide.md) determines whether the next twelve weeks work.
 
 ---
 
@@ -12,11 +12,11 @@
 
 | # | Chapter | Time | What you get |
 | --- | --- | --- | --- |
-| 1 | [What Is System Design?](./what-is-system-design.md) | 12 min | The field, via a to-do app that breaks nine times as it grows |
-| 2 | [How to Use This Guide](./how-to-use-this-guide.md) | 10 min | The learn → explain → build → apply loop. **The most important page here.** |
-| 3 | [Prerequisites & Self-Assessment](./prerequisites.md) | 30 min | Whether you're ready, and where to start if not |
-| 4 | [The Interview Formats You'll Face](./interview-formats.md) | 12 min | What actually happens in the room, and how the bar shifts by level |
-| 5 | [Glossary](./glossary.md) | reference | Every term in the repo, one page. Bookmark it. |
+| 1 | [What Is System Design?](./01-what-is-system-design.md) | 12 min | The field, via a to-do app that breaks nine times as it grows |
+| 2 | [How to Use This Guide](./02-how-to-use-this-guide.md) | 10 min | The learn → explain → build → apply loop. **The most important page here.** |
+| 3 | [Prerequisites & Self-Assessment](./03-prerequisites.md) | 30 min | Whether you're ready, and where to start if not |
+| 4 | [The Interview Formats You'll Face](./04-interview-formats.md) | 12 min | What actually happens in the room, and how the bar shifts by level |
+| 5 | [Glossary](./05-glossary.md) | reference | Every term in the repo, one page. Bookmark it. |
 
 ---
 
@@ -45,10 +45,10 @@ Tools are 3-day problems once you understand what they're for. Concepts are the 
 **"Is this enough on its own?"**
 For interviews, yes, if you actually do the exercises and mocks. For mastery, add *Designing
 Data-Intensive Applications* and real production experience. See
-[Reading List](../15-resources/reading-list.md).
+[Reading List](../15-resources/01-reading-list.md).
 
 **"I have an interview in 5 days."**
-[The Framework](../11-interview-framework/the-framework.md),
-[Common Mistakes](../11-interview-framework/common-mistakes.md),
-[Back-of-the-Envelope](../01-foundations/back-of-envelope-estimation.md), then as many
+[The Framework](../11-interview-framework/01-the-framework.md),
+[Common Mistakes](../11-interview-framework/08-common-mistakes.md),
+[Back-of-the-Envelope](../01-foundations/09-back-of-envelope-estimation.md), then as many
 [Tier-1 and Tier-2 case studies](../12-case-studies/) as you can fit. Good luck.
