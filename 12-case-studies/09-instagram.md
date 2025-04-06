@@ -7,7 +7,7 @@
 > transcoding, and serving media at scale, and generating thumbnails. If you've done Twitter, focus here on
 > the media pipeline and CDN.
 
-**Prerequisites:** [Design Twitter](./08-twitter.md), [Object Storage](../02-building-blocks/12-object-storage.md), [CDN](../02-building-blocks/06-cdn.md)
+**Prerequisites:** [Design Twitter](./08-twitter.md), [Object Storage](../02-building-blocks/13-object-storage.md), [CDN](../02-building-blocks/04-cdn.md)
 
 ---
 
@@ -96,7 +96,7 @@ the background. The post can appear with a placeholder/blur until variants are r
 Images are immutable once processed → **perfectly cacheable at the CDN edge.** The feed embeds CDN URLs;
 viewers fetch images from the nearest edge, not your origin. This offloads ~all image bandwidth from your
 servers and gives global low latency. 🚨 Without a CDN this design is impossible at scale (petabytes served
-worldwide). ([CDN](../02-building-blocks/06-cdn.md))
+worldwide). ([CDN](../02-building-blocks/04-cdn.md))
 
 ### 6b. Multiple resolutions
 
@@ -209,6 +209,6 @@ mutable counter needs the hot-key treatment.
 
 ## Further reading
 
-- [Object Storage](../02-building-blocks/12-object-storage.md) · [CDN](../02-building-blocks/06-cdn.md)
+- [Object Storage](../02-building-blocks/13-object-storage.md) · [CDN](../02-building-blocks/04-cdn.md)
 - [Design Video Streaming (YouTube)](./12-video-streaming.md) — the deep version of the video pipeline
 - [Design a News Feed](./10-news-feed.md) — next, the feed pattern generalized

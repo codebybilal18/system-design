@@ -8,7 +8,7 @@
 > chronological), candidate generation, and the read-time assembly pipeline. Think of it as the feed
 > pattern with a brain.
 
-**Prerequisites:** [Design Twitter](./08-twitter.md), [Caching](../02-building-blocks/07-caching.md), [Recommendation Systems](./33-recommendation-system.md)
+**Prerequisites:** [Design Twitter](./08-twitter.md), [Caching](../02-building-blocks/05-caching.md), [Recommendation Systems](./33-recommendation-system.md)
 
 ---
 

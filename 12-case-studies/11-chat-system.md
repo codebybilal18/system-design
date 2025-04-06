@@ -7,7 +7,7 @@
 > when the recipient is offline. The heart of this question is **persistent connections** (WebSockets),
 > **presence**, and **delivery guarantees**. It's the canonical push-messaging design.
 
-**Prerequisites:** [WebSockets & SSE](../02-building-blocks/21-websockets-sse.md), [Message Queues](../02-building-blocks/09-message-queues.md), [Idempotency](../04-distributed-systems/13-idempotency.md)
+**Prerequisites:** [WebSockets & SSE](../02-building-blocks/20-realtime-communication.md), [Message Queues](../02-building-blocks/10-message-queues.md), [Idempotency](../04-distributed-systems/11-idempotency.md)
 
 ---
 
@@ -55,7 +55,7 @@ WebSocket connect  → authenticated, long-lived
 REST for history/media: `GET /chats/{id}/messages?before=...`, `POST /media`.
 
 🚨 **WebSockets, not polling.** Polling for new messages at this scale is wasteful and slow; a persistent
-connection lets the server **push** instantly. ([WebSockets & SSE](../02-building-blocks/21-websockets-sse.md))
+connection lets the server **push** instantly. ([WebSockets & SSE](../02-building-blocks/20-realtime-communication.md))
 
 ---
 
@@ -96,7 +96,7 @@ Heartbeats/pings detect dead connections; on disconnect, update presence and the
 - **Persistence first:** the message is written to the store *before* acknowledging to the sender → never
   lost even if delivery fails. Sender sees "sent ✓."
 - **At-least-once delivery** to the recipient + **idempotency**: each message carries a `clientMsgId`; the
-  recipient dedupes so a redelivered message isn't shown twice. ([Idempotency](../04-distributed-systems/13-idempotency.md))
+  recipient dedupes so a redelivered message isn't shown twice. ([Idempotency](../04-distributed-systems/11-idempotency.md))
 - **Ordering:** assign a per-chat sequence number / time-sortable ID; the client orders by it. Within a
   chat, messages are totally ordered; across chats, order doesn't matter.
 - **Receipts:** delivered when it reaches the device; read when the user opens the chat — sent back as
@@ -221,6 +221,6 @@ stored a single time. Small and medium groups can simply fan out to each member'
 
 ## Further reading
 
-- [WebSockets & SSE](../02-building-blocks/21-websockets-sse.md) · [Idempotency](../04-distributed-systems/13-idempotency.md)
+- [WebSockets & SSE](../02-building-blocks/20-realtime-communication.md) · [Idempotency](../04-distributed-systems/11-idempotency.md)
 - [Design a Notification System](./06-notification-system.md) — the offline-push half
 - [Design Video Streaming (YouTube)](./12-video-streaming.md) — next

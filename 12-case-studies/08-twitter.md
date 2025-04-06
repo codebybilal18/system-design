@@ -7,7 +7,7 @@
 > one person's compose box into millions of timelines, you understand feed systems, and this pattern
 > reappears in [Instagram](./09-instagram.md), [news feed](./10-news-feed.md), and notifications.
 
-**Prerequisites:** [Caching](../02-building-blocks/07-caching.md), [Message Queues](../02-building-blocks/09-message-queues.md), [Hot Keys](../10-performance/04-hot-keys.md), [Sharding](../03-data-storage/09-sharding.md)
+**Prerequisites:** [Caching](../02-building-blocks/05-caching.md), [Message Queues](../02-building-blocks/10-message-queues.md), [Hot Keys](../10-performance/04-hot-keys.md), [Sharding](../02-building-blocks/09-sharding.md)
 
 ---
 
@@ -144,7 +144,7 @@ fan-out-on-read approach so you don't do 100M writes. The hybrid split *is* the 
 
 Fan-out happens in the background via a queue — the user's POST returns as soon as the tweet is stored, not
 after 200M timeline writes. Workers process fan-out at their own pace. A slight delay before a tweet appears
-in all timelines is acceptable (eventual consistency). ([Message Queues](../02-building-blocks/09-message-queues.md))
+in all timelines is acceptable (eventual consistency). ([Message Queues](../02-building-blocks/10-message-queues.md))
 
 ### 7d. Ranking (if asked)
 

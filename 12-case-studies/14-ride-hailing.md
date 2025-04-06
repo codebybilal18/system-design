@@ -7,7 +7,7 @@
 > drivers" over a constantly-updating map** (geospatial indexing) and **matching** a rider to a driver.
 > Nail geospatial indexing and the matching flow and you've got the spine of it.
 
-**Prerequisites:** [Geospatial Indexing](../02-building-blocks/22-geospatial.md), [WebSockets](../02-building-blocks/21-websockets-sse.md), [Message Queues](../02-building-blocks/09-message-queues.md)
+**Prerequisites:** [Geospatial Indexing](../02-building-blocks/21-geospatial-indexing.md), [WebSockets](../02-building-blocks/20-realtime-communication.md), [Message Queues](../02-building-blocks/10-message-queues.md)
 
 ---
 
@@ -46,7 +46,7 @@ internals ([separate](./24-google-maps.md)).
 
 🚨 **You cannot scan all drivers and compute distance** — millions of them, thousands of queries/sec. You
 need a **geospatial index** that buckets drivers by location so "nearby" is a cheap lookup.
-([Geospatial Indexing](../02-building-blocks/22-geospatial.md))
+([Geospatial Indexing](../02-building-blocks/21-geospatial-indexing.md))
 
 Two standard approaches:
 - **Geohash:** encode (lat, lng) into a short string where a shared prefix = spatial proximity. Nearby
@@ -109,7 +109,7 @@ Optionally sample/aggregate pings; you don't need every one persisted. 🚨 **La
 
 A driver must not be offered two rides simultaneously, and a ride must go to one driver. Use an atomic
 claim: when a driver accepts, compare-and-set their state busy; if already busy, the accept fails and the
-rider is re-matched. The matching service serializes offers per driver. ([Distributed Locking](../04-distributed-systems/14-distributed-locking.md))
+rider is re-matched. The matching service serializes offers per driver. ([Distributed Locking](../04-distributed-systems/12-distributed-locking.md))
 
 ### 5d. Live tracking
 
@@ -222,6 +222,6 @@ the data layout with the access pattern, which is the whole art of sharding.
 
 ## Further reading
 
-- [Geospatial Indexing](../02-building-blocks/22-geospatial.md) — geohash, quadtrees, S2
+- [Geospatial Indexing](../02-building-blocks/21-geospatial-indexing.md) — geohash, quadtrees, S2
 - [Design Google Maps](./24-google-maps.md) — the routing/ETA piece
 - [Design a Food Delivery Service](./15-food-delivery.md) — next, a close cousin

@@ -5,9 +5,9 @@
 > A rate limiter answers one question — "has this client made too many requests?" — millions of times per
 > second, with almost no latency budget, across many servers that must agree. It's a favourite because the
 > naive answer (a counter) unravels fast under "what about across servers?" and "what about the boundary
-> between windows?" This is where you show you know the [rate-limiting algorithms](../02-building-blocks/18-rate-limiting.md) cold.
+> between windows?" This is where you show you know the [rate-limiting algorithms](../02-building-blocks/15-rate-limiting.md) cold.
 
-**Prerequisites:** [Rate Limiting](../02-building-blocks/18-rate-limiting.md), [Caching / Redis](../02-building-blocks/07-caching.md), [API Gateway](../02-building-blocks/05-api-gateway.md)
+**Prerequisites:** [Rate Limiting](../02-building-blocks/15-rate-limiting.md), [Caching / Redis](../02-building-blocks/05-caching.md), [API Gateway](../02-building-blocks/03-api-gateway.md)
 
 ---
 
@@ -59,7 +59,7 @@ PUT /rules  { key: "api-tier-free", limit: 100, window: "1m", algorithm: "slidin
 ## 4. The algorithms (the heart of this question)
 
 🚨 **Know these four and their trade-offs** — the interviewer *will* push here. (Full detail:
-[Rate Limiting](../02-building-blocks/18-rate-limiting.md).)
+[Rate Limiting](../02-building-blocks/15-rate-limiting.md).)
 
 | Algorithm | How | Pro | Con |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ All gateways must agree on a client's count. Options:
 
 Shard the keyspace: `hash(clientId)` picks a Redis shard, so each client's counter lives on one shard and
 load spreads across the cluster. A client's ops always go to the same shard (its counter is there), so
-atomicity holds per-client. ([Consistent Hashing](../02-building-blocks/16-consistent-hashing.md))
+atomicity holds per-client. ([Consistent Hashing](../02-building-blocks/14-consistent-hashing.md))
 
 ### 6d. Failure mode: fail-open vs fail-closed
 
@@ -214,6 +214,6 @@ keying the counter on (client, endpoint).
 
 ## Further reading
 
-- [Rate Limiting](../02-building-blocks/18-rate-limiting.md) — all algorithms in depth
-- [API Gateway](../02-building-blocks/05-api-gateway.md) · [Thundering Herd](../10-performance/05-thundering-herd.md)
+- [Rate Limiting](../02-building-blocks/15-rate-limiting.md) — all algorithms in depth
+- [API Gateway](../02-building-blocks/03-api-gateway.md) · [Thundering Herd](../10-performance/05-thundering-herd.md)
 - [Design a Key-Value Store](./04-key-value-store.md) — next

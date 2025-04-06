@@ -7,7 +7,7 @@
 > to servers, prioritizing what matters, and never getting stuck. It's a beautiful showcase for queues,
 > deduplication (Bloom filters!), and politeness — a producer/consumer system at planetary scale.
 
-**Prerequisites:** [Message Queues](../02-building-blocks/09-message-queues.md), [Bloom Filters](../02-building-blocks/19-bloom-filters.md), [Object Storage](../02-building-blocks/12-object-storage.md)
+**Prerequisites:** [Message Queues](../02-building-blocks/10-message-queues.md), [Bloom Filters](../02-building-blocks/17-probabilistic-data-structures.md), [Object Storage](../02-building-blocks/13-object-storage.md)
 
 ---
 
@@ -77,7 +77,7 @@ host queue and paces its requests. This decouples "what's important" from "who's
 ### 4b. Deduplication — have we seen this URL / content?
 
 Two dedup problems:
-- **URL dedup:** billions of URLs; a hash set would be huge. Use a **[Bloom filter](../02-building-blocks/19-bloom-filters.md)** — probabilistic, tiny memory, "definitely new" or "probably seen." 🚨 A
+- **URL dedup:** billions of URLs; a hash set would be huge. Use a **[Bloom filter](../02-building-blocks/17-probabilistic-data-structures.md)** — probabilistic, tiny memory, "definitely new" or "probably seen." 🚨 A
   false positive means we skip a page we haven't crawled — acceptable at this scale (with a backing store
   for exact checks on important URLs).
 - **Content dedup:** different URLs, same content (mirrors, session IDs in URLs). Hash the page content
@@ -96,7 +96,7 @@ descriptive User-Agent. 🚨 **A crawler that ignores politeness gets your IP ba
 - **Crawler traps:** infinite URL spaces (calendars, faceted search generating endless links). Defend with
   a **max depth/URL-count per domain**, content-dedup, and URL-pattern heuristics.
 - **Malformed pages / timeouts:** bound fetch time, handle parse errors gracefully, retry with backoff, and
-  give up after N tries. ([Retries & Jitter](../04-distributed-systems/12-retries-and-backoff.md))
+  give up after N tries. ([Retries & Jitter](../04-distributed-systems/14-retries-and-timeouts.md))
 
 ### 4e. Freshness / re-crawling
 
@@ -194,6 +194,6 @@ happening instead of re-fetching everything uniformly.
 
 ## Further reading
 
-- [Bloom Filters](../02-building-blocks/19-bloom-filters.md) · [Message Queues](../02-building-blocks/09-message-queues.md)
+- [Bloom Filters](../02-building-blocks/17-probabilistic-data-structures.md) · [Message Queues](../02-building-blocks/10-message-queues.md)
 - [Design Google Search](./23-google-search.md) — what consumes the crawler's output
 - [Design a Notification System](./06-notification-system.md) — next

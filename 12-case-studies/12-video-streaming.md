@@ -7,7 +7,7 @@
 > one upload into a ladder of resolutions/bitrates) and **adaptive bitrate streaming over a CDN** (the
 > player picks the quality that fits the current network). Get those two and you've got it.
 
-**Prerequisites:** [Object Storage](../02-building-blocks/12-object-storage.md), [CDN](../02-building-blocks/06-cdn.md), [Message Queues](../02-building-blocks/09-message-queues.md)
+**Prerequisites:** [Object Storage](../02-building-blocks/13-object-storage.md), [CDN](../02-building-blocks/04-cdn.md), [Message Queues](../02-building-blocks/10-message-queues.md)
 
 ---
 
@@ -97,7 +97,7 @@ per segment, to the real-time network — smooth playback everywhere. Segments a
 Terabits/sec cannot come from your origin. Popular videos' segments are cached at CDN edges worldwide;
 viewers stream from the nearest edge. Origin (object storage) is hit only on cache miss (cold/long-tail
 content). 🚨 **CDN offload + segment immutability is what makes global streaming economically possible.**
-([CDN](../02-building-blocks/06-cdn.md)) Netflix even places caches (Open Connect) inside ISPs.
+([CDN](../02-building-blocks/04-cdn.md)) Netflix even places caches (Open Connect) inside ISPs.
 
 ### 4c. Storage tiering
 
@@ -109,7 +109,7 @@ hot; re-encode/rehydrate cold ones on demand.
 
 Transcoding is CPU/GPU-heavy. A queue buffers upload spikes; an autoscaling worker fleet drains it.
 Prioritize (a popular creator's video first). Failures retry per segment. This is a classic
-[background-job](../02-building-blocks/20-background-jobs.md) / batch system.
+[background-job](../02-building-blocks/19-background-jobs.md) / batch system.
 
 ### 4e. Live streaming (if asked)
 
@@ -218,6 +218,6 @@ the petabytes that are seldom touched.
 
 ## Further reading
 
-- [CDN](../02-building-blocks/06-cdn.md) · [Object Storage](../02-building-blocks/12-object-storage.md)
+- [CDN](../02-building-blocks/04-cdn.md) · [Object Storage](../02-building-blocks/13-object-storage.md)
 - [Design an Ad Click Aggregator](./28-ad-click-aggregator.md) — the view-count aggregation pattern
 - [Design File Storage (Dropbox)](./13-file-storage.md) — next

@@ -8,7 +8,7 @@
 > detection. It's a synthesis exam. Don't attempt it until you're comfortable with
 > [Part 4](../04-distributed-systems/README.md).
 
-**Prerequisites:** [Consistent Hashing](../02-building-blocks/16-consistent-hashing.md), [Replication](../03-data-storage/08-replication.md), [Quorums](../04-distributed-systems/07-quorums.md), [Conflict Resolution / CRDTs](../04-distributed-systems/09-conflict-resolution.md), [CAP](../01-foundations/13-cap-theorem.md)
+**Prerequisites:** [Consistent Hashing](../02-building-blocks/14-consistent-hashing.md), [Replication](../02-building-blocks/08-replication.md), [Quorums](../04-distributed-systems/06-quorums.md), [Conflict Resolution / CRDTs](../04-distributed-systems/08-conflict-resolution.md), [CAP](../01-foundations/14-cap-and-pacelc.md)
 
 ---
 
@@ -58,7 +58,7 @@ This design is a set of interlocking choices. Present them as a system, not a li
 
 ### 4a. Partitioning — where does a key live?
 
-**Consistent hashing** ([chapter](../02-building-blocks/16-consistent-hashing.md)). Hash the key onto a
+**Consistent hashing** ([chapter](../02-building-blocks/14-consistent-hashing.md)). Hash the key onto a
 ring; the key belongs to the next node clockwise. **Virtual nodes** (each physical node owns many ring
 positions) keep the load even and make adding/removing nodes cheap — only a small slice of keys moves. 🚨
 This is *the* reason to use consistent hashing over `hash % N`: elasticity without a full reshuffle.
@@ -82,7 +82,7 @@ consistency). Tune the knob:
 - `W=2, R=2, N=3`: balanced, R+W>N → consistent. **The common default.**
 - `R+W ≤ N`: eventual consistency, max availability/latency.
 
-This *is* [CAP](../01-foundations/13-cap-theorem.md) made tunable per-operation. ([Quorums](../04-distributed-systems/07-quorums.md))
+This *is* [CAP](../01-foundations/14-cap-and-pacelc.md) made tunable per-operation. ([Quorums](../04-distributed-systems/06-quorums.md))
 
 ---
 
@@ -100,7 +100,7 @@ flowchart TB
 
 **Decentralized, peer-to-peer** (Dynamo/Cassandra style): every node is equal, any node can coordinate a
 request, routing it to the N replicas for the key. No single master → no single point of failure. Nodes
-learn about each other and detect failures via **[gossip](../04-distributed-systems/08-gossip.md)**.
+learn about each other and detect failures via **[gossip](../04-distributed-systems/07-gossip-protocols.md)**.
 
 ---
 
@@ -118,7 +118,7 @@ Dynamo idea.
 A read queries R replicas. If they disagree (some stale), return the newest and **repair** the stale ones
 in the background (read-repair). For replicas that stayed divergent (missed writes), a background
 **anti-entropy** process using **Merkle trees** efficiently finds and reconciles differences without
-comparing every key. ([Replication](../03-data-storage/08-replication.md))
+comparing every key. ([Replication](../02-building-blocks/08-replication.md))
 
 ### 6c. Conflict resolution — the hard part
 
@@ -129,19 +129,19 @@ replicas → conflicting versions. How to reconcile?
 - **Vector clocks:** track causality; detect true concurrency vs one-happened-before-the-other. Concurrent
   versions are returned to the client to merge (Dynamo's approach — a shopping cart merges by union).
 - **CRDTs:** data types that merge deterministically (counters, sets) with no conflict at all.
-🚨 [Conflict resolution](../04-distributed-systems/09-conflict-resolution.md) is where AP systems earn their
+🚨 [Conflict resolution](../04-distributed-systems/08-conflict-resolution.md) is where AP systems earn their
 complexity — name the options and their trade-offs.
 
 ### 6d. Membership & failure detection
 
 Nodes **gossip** their view of the cluster — who's up, who's down, ring positions — so membership converges
 without a central registry. Failure detection is done via heartbeats/gossip with a suspicion mechanism (a
-node is *suspected* before declared dead to avoid flapping). ([Gossip](../04-distributed-systems/08-gossip.md))
+node is *suspected* before declared dead to avoid flapping). ([Gossip](../04-distributed-systems/07-gossip-protocols.md))
 
 ### 6e. Storage engine on each node
 
 Each node stores its keys locally in an **LSM-tree** (memtable + SSTables + compaction) — optimized for
-high write throughput, which a KV store needs. ([B-tree vs LSM](../03-data-storage/03-btree-vs-lsm.md))
+high write throughput, which a KV store needs. ([B-tree vs LSM](../03-data-and-storage/01-storage-engines.md))
 
 ---
 
@@ -240,5 +240,5 @@ trade-offs fit.
 ## Further reading
 
 - The Dynamo paper (2007) — [Foundational Papers](../15-resources/03-foundational-papers.md)
-- [Quorums](../04-distributed-systems/07-quorums.md) · [Conflict Resolution](../04-distributed-systems/09-conflict-resolution.md) · [Gossip](../04-distributed-systems/08-gossip.md)
+- [Quorums](../04-distributed-systems/06-quorums.md) · [Conflict Resolution](../04-distributed-systems/08-conflict-resolution.md) · [Gossip](../04-distributed-systems/07-gossip-protocols.md)
 - [Design a Web Crawler](./05-web-crawler.md) — next

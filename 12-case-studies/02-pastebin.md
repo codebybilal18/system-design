@@ -7,7 +7,7 @@
 > storage, and that's the whole lesson. If you've done the [URL shortener](./01-url-shortener.md), 80% of
 > this transfers; focus on what's different.
 
-**Prerequisites:** [URL Shortener](./01-url-shortener.md), [Object Storage](../02-building-blocks/12-object-storage.md), [CDN](../02-building-blocks/06-cdn.md)
+**Prerequisites:** [URL Shortener](./01-url-shortener.md), [Object Storage](../02-building-blocks/13-object-storage.md), [CDN](../02-building-blocks/04-cdn.md)
 
 ---
 
@@ -121,7 +121,7 @@ reuse in every design with large payloads** (file storage, video, images).
 A viral paste (a leaked config, a popular snippet) can get hammered. Because content is immutable once
 created, it's *perfectly cacheable*. Put a CDN in front: the edge serves the raw text, your origin barely
 gets touched, and global users get low latency. Immutability is what makes this clean — no invalidation
-needed. ([CDN](../02-building-blocks/06-cdn.md))
+needed. ([CDN](../02-building-blocks/04-cdn.md))
 
 ### 6c. Expiration & one-time pastes
 
@@ -214,6 +214,6 @@ paste, which is acceptable.
 
 ## Further reading
 
-- [Object Storage](../02-building-blocks/12-object-storage.md) · [CDN](../02-building-blocks/06-cdn.md)
+- [Object Storage](../02-building-blocks/13-object-storage.md) · [CDN](../02-building-blocks/04-cdn.md)
 - [Design File Storage (Dropbox)](./13-file-storage.md) — the same metadata/blob split at bigger scale
 - [Design a Rate Limiter](./03-rate-limiter.md) — next

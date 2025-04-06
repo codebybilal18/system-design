@@ -7,7 +7,7 @@
 > this study focuses on what's new: coordinating three parties, the order-and-delivery state machine, and
 > the timing problem — *when* to assign a courier so the food is ready right as they arrive.
 
-**Prerequisites:** [Design Ride-Hailing](./14-ride-hailing.md), [Geospatial Indexing](../02-building-blocks/22-geospatial.md), [Sagas / Distributed Transactions](../04-distributed-systems/15-saga-pattern.md)
+**Prerequisites:** [Design Ride-Hailing](./14-ride-hailing.md), [Geospatial Indexing](../02-building-blocks/21-geospatial-indexing.md), [Sagas / Distributed Transactions](../04-distributed-systems/10-saga-pattern.md)
 
 ---
 
@@ -69,7 +69,7 @@ PLACED → (payment authorized) → RESTAURANT_ACCEPTED → PREPARING → READY
 ```
 
 🚨 **Each transition is a durable, ordered event.** Failures at any stage need handling: restaurant rejects
-→ refund + notify; no courier found → retry/escalate; customer cancels → compensations. This is a **[saga](../04-distributed-systems/15-saga-pattern.md)** — a multi-step distributed transaction with compensating actions,
+→ refund + notify; no courier found → retry/escalate; customer cancels → compensations. This is a **[saga](../04-distributed-systems/10-saga-pattern.md)** — a multi-step distributed transaction with compensating actions,
 not a single ACID transaction.
 
 ---
@@ -89,7 +89,7 @@ distinguishes a good delivery system. Also: **batching** — one courier carryin
 Because the order spans payment, restaurant, and courier — separate services — you can't wrap it in one
 database transaction. Use a **saga**: each step commits locally and emits an event; if a later step fails, run
 **compensating transactions** (refund the payment, cancel the restaurant order, notify the customer). The
-order service (or a workflow engine) coordinates this. ([Saga Pattern](../04-distributed-systems/15-saga-pattern.md))
+order service (or a workflow engine) coordinates this. ([Saga Pattern](../04-distributed-systems/10-saga-pattern.md))
 This guarantees the system reaches a consistent end state (delivered *or* fully compensated) despite partial
 failures.
 
@@ -207,6 +207,6 @@ is a failed sale and a bad experience for all three parties.
 
 ## Further reading
 
-- [Saga Pattern](../04-distributed-systems/15-saga-pattern.md) — the multi-service consistency mechanism
+- [Saga Pattern](../04-distributed-systems/10-saga-pattern.md) — the multi-service consistency mechanism
 - [Design Ride-Hailing](./14-ride-hailing.md) — the shared geospatial matching core
 - [Design Typeahead / Autocomplete](./16-typeahead.md) — next

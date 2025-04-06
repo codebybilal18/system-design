@@ -8,7 +8,7 @@
 > metadata + notifications**. This is where the metadata/blob split from [Pastebin](./02-pastebin.md) grows
 > up.
 
-**Prerequisites:** [Object Storage](../02-building-blocks/12-object-storage.md), [Design Pastebin](./02-pastebin.md), [Notification System](./06-notification-system.md)
+**Prerequisites:** [Object Storage](../02-building-blocks/13-object-storage.md), [Design Pastebin](./02-pastebin.md), [Notification System](./06-notification-system.md)
 
 ---
 
@@ -51,7 +51,7 @@ search of contents.
 
 This unlocks the two big wins:
 - **Deduplication:** identical chunks (same hash) are stored **once**, even across files/users. Re-upload
-  the same file → zero new storage. ([Content-addressed storage](../02-building-blocks/12-object-storage.md))
+  the same file → zero new storage. ([Content-addressed storage](../02-building-blocks/13-object-storage.md))
 - **Delta sync:** editing a file changes only some chunks; only those chunks' hashes change, so the client
   uploads **only the changed chunks**, not the whole file.
 
@@ -103,7 +103,7 @@ Offline devices catch up on reconnect via the cursor (like [chat](./11-chat-syst
 Two devices edit the same file offline, then both sync. You can't silently lose one. Common approach:
 detect the divergence (both changed from the same base version) and **keep both** as conflicting copies
 ("file (conflicted copy from Bob's laptop)"), letting the user reconcile. Simpler and safer than trying to
-auto-merge arbitrary binary files. Use version vectors to detect concurrency. ([Conflict Resolution](../04-distributed-systems/09-conflict-resolution.md))
+auto-merge arbitrary binary files. Use version vectors to detect concurrency. ([Conflict Resolution](../04-distributed-systems/08-conflict-resolution.md))
 
 ### 5d. Durability
 
@@ -207,6 +207,6 @@ designed to survive.
 
 ## Further reading
 
-- [Object Storage](../02-building-blocks/12-object-storage.md) · [Conflict Resolution](../04-distributed-systems/09-conflict-resolution.md)
+- [Object Storage](../02-building-blocks/13-object-storage.md) · [Conflict Resolution](../04-distributed-systems/08-conflict-resolution.md)
 - [Design Collaborative Editing (Google Docs)](./30-collaborative-editing.md) — real-time co-editing
 - [Design a Ride-Hailing Service (Uber)](./14-ride-hailing.md) — next

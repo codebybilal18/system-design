@@ -6,7 +6,7 @@
 > the interviewer is watching whether you clarify, estimate, and reason about a read-heavy system at scale
 > — not whether you can shorten a string. Master this one and you have the *shape* of every design round.
 
-**Prerequisites:** [The Framework](../11-interview-framework/01-the-framework.md), [Caching](../02-building-blocks/07-caching.md), [Unique ID Generation](../02-building-blocks/17-unique-ids.md)
+**Prerequisites:** [The Framework](../11-interview-framework/01-the-framework.md), [Caching](../02-building-blocks/05-caching.md), [Unique ID Generation](../02-building-blocks/16-unique-id-generation.md)
 
 ---
 
@@ -128,7 +128,7 @@ Three approaches — know all three and the trade-offs:
 | **Counter + base-62** | Global auto-increment, encode the number | No collisions ever | Counter is a **bottleneck**; codes are **sequential/guessable** |
 | **Counter with ranges** ⭐ | Each app server grabs a block of IDs (e.g. 1,000) from a central allocator, hands them out locally | No collisions, **no per-write bottleneck** | Codes still roughly sequential; small gaps if a server dies |
 
-**Recommended: counter-with-ranges** (like a distributed ID generator / [Snowflake](../02-building-blocks/17-unique-ids.md)-style or a Zookeeper/DB range allocator). No collisions, no bottleneck. If
+**Recommended: counter-with-ranges** (like a distributed ID generator / [Snowflake](../02-building-blocks/16-unique-id-generation.md)-style or a Zookeeper/DB range allocator). No collisions, no bottleneck. If
 guessability matters, XOR/permute the counter before encoding so codes aren't obviously sequential.
 
 **Custom aliases:** check the code isn't taken (a single DB read on the PK); if free, insert; if taken,
@@ -147,7 +147,7 @@ At 20K reads/sec, the DB alone would strain. The cache does the heavy lifting:
 ### 6c. Scaling storage
 
 6 billion rows / 3 TB. **Shard the key-value store on `short_code`** (consistent hashing so adding nodes
-doesn't reshuffle everything → [Consistent Hashing](../02-building-blocks/16-consistent-hashing.md)). Each
+doesn't reshuffle everything → [Consistent Hashing](../02-building-blocks/14-consistent-hashing.md)). Each
 lookup is O(1) on the PK. This scales horizontally to any size.
 
 ### 6d. Availability & failure
@@ -248,6 +248,6 @@ front for a durable, horizontally-scalable backing store, not a replacement for 
 
 ## Further reading
 
-- [Unique ID Generation](../02-building-blocks/17-unique-ids.md) — the code-generation deep dive
-- [Caching](../02-building-blocks/07-caching.md) · [Consistent Hashing](../02-building-blocks/16-consistent-hashing.md) · [Hot Keys](../10-performance/04-hot-keys.md)
+- [Unique ID Generation](../02-building-blocks/16-unique-id-generation.md) — the code-generation deep dive
+- [Caching](../02-building-blocks/05-caching.md) · [Consistent Hashing](../02-building-blocks/14-consistent-hashing.md) · [Hot Keys](../10-performance/04-hot-keys.md)
 - [Design Pastebin](./02-pastebin.md) — the next case study, a close cousin with a twist (large blobs)

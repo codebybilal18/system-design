@@ -7,7 +7,7 @@
 > decoupling (queues everywhere), handling flaky external providers, and *not* spamming users. It's the
 > canonical "event → many channels → many users" problem.
 
-**Prerequisites:** [Message Queues](../02-building-blocks/09-message-queues.md), [Idempotency](../04-distributed-systems/13-idempotency.md), [Background Jobs](../02-building-blocks/20-background-jobs.md)
+**Prerequisites:** [Message Queues](../02-building-blocks/10-message-queues.md), [Idempotency](../04-distributed-systems/11-idempotency.md), [Background Jobs](../02-building-blocks/19-background-jobs.md)
 
 ---
 
@@ -89,8 +89,8 @@ to notifications — the queue is the buffer between "1 event" and "10M sends."
 ### 5b. Reliability & idempotency
 
 - **At-least-once** delivery: workers retry failed sends (provider timeout, 5xx) with exponential backoff +
-  jitter. ([Retries](../04-distributed-systems/12-retries-and-backoff.md))
-- At-least-once means possible **duplicates** → make sends **[idempotent](../04-distributed-systems/13-idempotency.md)**: a
+  jitter. ([Retries](../04-distributed-systems/14-retries-and-timeouts.md))
+- At-least-once means possible **duplicates** → make sends **[idempotent](../04-distributed-systems/11-idempotency.md)**: a
   dedup key per (user, event, channel) so a retried or double-processed message sends only once. 🚨 Nobody
   wants two identical OTP texts.
 - **Dead-letter queue** for messages that fail repeatedly → alert/inspect rather than lose or loop forever.
@@ -98,7 +98,7 @@ to notifications — the queue is the buffer between "1 event" and "10M sends."
 ### 5c. Handling third-party provider failures
 
 Providers fail or throttle. Defend with:
-- **Circuit breakers** — stop hammering a down provider; fail fast, retry later. ([Resilience Patterns](../04-distributed-systems/11-resilience-patterns.md))
+- **Circuit breakers** — stop hammering a down provider; fail fast, retry later. ([Resilience Patterns](../04-distributed-systems/13-resilience-patterns.md))
 - **Fallback providers** — a second SMS vendor if the primary is down.
 - **Rate-limit to the provider** — respect the provider's own limits (Twilio caps you) so you don't get
   throttled/banned.
@@ -209,6 +209,6 @@ push opt-outs and uninstalls, so restraint is a design requirement, not an after
 
 ## Further reading
 
-- [Message Queues](../02-building-blocks/09-message-queues.md) · [Idempotency](../04-distributed-systems/13-idempotency.md) · [Resilience Patterns](../04-distributed-systems/11-resilience-patterns.md)
+- [Message Queues](../02-building-blocks/10-message-queues.md) · [Idempotency](../04-distributed-systems/11-idempotency.md) · [Resilience Patterns](../04-distributed-systems/13-resilience-patterns.md)
 - [Design a News Feed](./10-news-feed.md) — the same fan-out challenge
 - [Design a Parking Lot (LLD)](./07-parking-lot.md) — next, a change of pace
