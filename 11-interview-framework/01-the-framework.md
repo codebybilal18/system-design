@@ -140,8 +140,8 @@ components and you go *three levels deep*. → [Deep Dives](./05-deep-dives.md)
 - **Go three levels:** not "we'll use a cache" (level 1), but "cache-aside, 5-min TTL, delete-on-write
   to avoid the race, jittered TTL to prevent avalanche, and here's what happens when the cache is
   down" (level 3).
-- **Handle the hard cases:** the [celebrity fan-out problem](./04-hot-keys.md), the
-  [hot key](./04-hot-keys.md), the [consistency](../01-foundations/13-consistency-models.md) edge.
+- **Handle the hard cases:** the [celebrity fan-out problem](../10-performance/04-hot-keys.md), the
+  [hot key](../10-performance/04-hot-keys.md), the [consistency](../01-foundations/13-consistency-models.md) edge.
 - **Discuss trade-offs explicitly** — *"I chose fan-out-on-write, which costs us write amplification but
   makes reads cheap; the alternative was fan-out-on-read..."* → [Trade-off Vocabulary](./06-tradeoff-vocabulary.md)
 
