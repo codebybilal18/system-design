@@ -10,6 +10,10 @@ and practice problems with full solutions.
 No prior distributed-systems knowledge is assumed. If you can write a for-loop and you have
 built (or seen) a CRUD web app, you have enough to start.
 
+> ⚡ **Prepping for an interview and short on time?** You do **not** need to read all 16 parts. Start with
+> the **[Interview Crash Course](./INTERVIEW-CRASH-COURSE.md)** — the curated 80/20 path (~30 chapters, ~10
+> case studies, a 1–3 week plan) through the material that actually gets tested.
+
 ---
 
 ## Who this is for
@@ -19,7 +23,7 @@ built (or seen) a CRUD web app, you have enough to start.
 | A university student / fresh grad, zero industry experience | [00 — Getting Started](./00-getting-started/) | Junior / Associate SWE, internships |
 | 1–3 years experience, comfortable coding, shaky on architecture | [01 — Foundations](./01-foundations/) (skim), then [02 — Building Blocks](./02-building-blocks/) | Mid-level SWE (SDE-2, L4) |
 | 4+ years, want to pass senior-level design rounds | [04 — Distributed Systems](./04-distributed-systems/) and [12 — Case Studies](./12-case-studies/) | Senior SWE (L5), Staff |
-| Interview is next week | [11 — Interview Framework](./11-interview-framework/) + [12 — Case Studies](./12-case-studies/) | Damage control 🙂 |
+| Interview is next week | [⚡ Interview Crash Course](./INTERVIEW-CRASH-COURSE.md) | Damage control 🙂 |
 
 **Target companies this guide prepares you for:**
 
